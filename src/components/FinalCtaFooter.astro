@@ -6,24 +6,19 @@ import { SITE } from '../config/site';
   <span class="section-crosshair section-crosshair--left" aria-hidden="true"></span>
   <span class="section-crosshair section-crosshair--right" aria-hidden="true"></span>
 
-  <!-- Big dithered planetary horizon / eclipse visual -->
   <div class="eclipse-art" aria-hidden="true">
     <svg viewBox="0 0 1440 420" class="eclipse-svg" preserveAspectRatio="xMidYMax slice">
-      <!-- Outer corona stepped Bayer dither bands -->
       <ellipse cx="720" cy="495" rx="710" ry="300" fill="url(#bayer-10)" />
       <ellipse cx="720" cy="495" rx="610" ry="255" fill="url(#bayer-20)" />
       <ellipse cx="720" cy="495" rx="520" ry="215" fill="url(#bayer-35)" />
       <ellipse cx="720" cy="492" rx="455" ry="184" fill="url(#bayer-68)" />
       <ellipse cx="720" cy="490" rx="428" ry="170" fill="url(#bayer-sig-25)" />
 
-      <!-- Crisp bright solar rim arc -->
       <ellipse cx="720" cy="496" rx="414" ry="164" fill="none" stroke="#E8E6E1" stroke-width="2" />
       <ellipse cx="720" cy="494" rx="418" ry="167" fill="none" stroke="#39FF88" stroke-width="1.2" stroke-dasharray="8 4" />
 
-      <!-- Eclipsing dark planet body -->
       <ellipse cx="720" cy="506" rx="410" ry="160" fill="#05060A" />
 
-      <!-- Horizon telemetry azimuth ticks -->
       <line x1="120" y1="390" x2="1320" y2="390" stroke="#E8E6E1" stroke-opacity="0.14" stroke-dasharray="2 10" />
       <rect x="716" y="324" width="8" height="8" fill="#39FF88" />
     </svg>

@@ -24,7 +24,6 @@ const frameworks = [
       </p>
     </div>
 
-    <!-- Plain-text framework badges (strictly plain text, no official logos) -->
     <div class="framework-badges" role="list" aria-label="Supported control mappings">
       {
         frameworks.map((fw) => (
@@ -36,15 +35,12 @@ const frameworks = [
       }
     </div>
 
-    <!-- Visual mapping of findings (left) linking via thin lines to control IDs (right) -->
     <div class="mapping-board bracket-frame" aria-hidden="true">
       <svg viewBox="0 0 1120 340" class="mapping-svg" preserveAspectRatio="xMidYMid meet">
-        <!-- Center dithered cryptographic evidence spine -->
         <rect x="518" y="28" width="84" height="284" fill="url(#bayer-20)" stroke="#E8E6E1" stroke-opacity="0.3" />
         <rect x="536" y="46" width="48" height="248" fill="url(#bayer-50)" />
         <text x="560" y="18" text-anchor="middle" fill="#39FF88" font-family="JetBrains Mono, monospace" font-size="9.5" letter-spacing="1.6">CONTROL MAPPER</text>
 
-        <!-- Left column boxes: Validated Findings -->
         <g font-family="JetBrains Mono, monospace">
           <rect x="24" y="38" width="330" height="52" fill="#080A11" stroke="#E8E6E1" stroke-opacity="0.45" />
           <rect x="24" y="38" width="4" height="52" fill="#39FF88" />
@@ -67,7 +63,6 @@ const frameworks = [
           <text x="42" y="293" fill="#9E9C95" font-size="9.5">RETEST PASSED · SIGNED TRACE #C09E</text>
         </g>
 
-        <!-- Thin linking curves from Findings (x=354) through spine to Control IDs (x=766) -->
         <g fill="none" stroke-width="1.15">
           <path d="M 354 64 C 460 64, 660 64, 766 64" stroke="#39FF88" />
           <path d="M 354 64 C 465 64, 655 208, 766 208" stroke="#E8E6E1" stroke-opacity="0.38" />
@@ -82,7 +77,6 @@ const frameworks = [
           <path d="M 354 280 C 460 280, 660 280, 766 280" stroke="#39FF88" stroke-opacity="0.7" />
         </g>
 
-        <!-- Right column boxes: Plain-text Control IDs -->
         <g font-family="JetBrains Mono, monospace">
           <rect x="766" y="38" width="330" height="52" fill="#080A11" stroke="#39FF88" stroke-opacity="0.6" />
           <text x="784" y="60" fill="#39FF88" font-size="11" font-weight="600">DPDP ACT · SEC 8(4) &amp; 8(5)</text>
@@ -102,7 +96,6 @@ const frameworks = [
         </g>
       </svg>
 
-      <!-- Compact mobile finding -> control linkage (<780px) -->
       <div class="mapping-mobile-list" aria-hidden="true">
         <div class="map-pair">
           <span class="map-finding">F-014 // CROSS-TENANT PII IDOR</span>

@@ -41,26 +41,21 @@ const orbitNodes = steps.map((step, idx) => {
     </div>
 
     <div class="loop-layout" id="kira-loop-track">
-      <!-- Animated Orbital Ring Diagram -->
       <div class="loop-diagram bracket-frame" aria-hidden="true">
         <svg viewBox="0 0 560 560" class="loop-svg">
-          <!-- Crosshairs & telemetry ticks -->
           <line x1="280" y1="36" x2="280" y2="524" stroke="#E8E6E1" stroke-opacity="0.08" />
           <line x1="36" y1="280" x2="524" y2="280" stroke="#E8E6E1" stroke-opacity="0.08" />
           <circle cx="280" cy="280" r="244" fill="none" stroke="#E8E6E1" stroke-opacity="0.1" stroke-dasharray="2 8" />
           <circle cx="280" cy="280" r="142" fill="none" stroke="#E8E6E1" stroke-opacity="0.12" />
 
-          <!-- Dithered central core -->
           <circle cx="280" cy="280" r="68" fill="url(#bayer-35)" stroke="#E8E6E1" stroke-opacity="0.6" />
           <circle cx="266" cy="266" r="40" fill="url(#bayer-85)" />
           <circle cx="280" cy="280" r="82" fill="none" stroke="#39FF88" stroke-opacity="0.3" stroke-dasharray="4 6" />
           <text x="280" y="276" text-anchor="middle" fill="#E8E6E1" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" letter-spacing="2.5">KIRA</text>
           <text x="280" y="294" text-anchor="middle" fill="#39FF88" font-family="JetBrains Mono, monospace" font-size="9" letter-spacing="2" id="loop-core-readout">STAGE 01/07</text>
 
-          <!-- Base orbital path -->
           <circle cx="280" cy="280" r="196" fill="none" stroke="#E8E6E1" stroke-opacity="0.24" stroke-width="1" />
 
-          <!-- Scroll-driven active arc starting at top (-90deg) -->
           <circle
             id="loop-progress-arc"
             cx="280"
@@ -74,13 +69,11 @@ const orbitNodes = steps.map((step, idx) => {
             stroke-dashoffset="1055"
           />
 
-          <!-- Travelling signal pulse marker -->
           <g id="loop-signal-pulse" transform={`translate(${orbitNodes[0].x}, ${orbitNodes[0].y})`}>
             <circle r="13" fill="url(#bayer-sig-25)" stroke="#39FF88" stroke-width="1" />
             <rect x="-4" y="-4" width="8" height="8" fill="#39FF88" />
           </g>
 
-          <!-- 7 stage nodes -->
           {
             orbitNodes.map((node, i) => (
               <g class="loop-svg-node" data-loop-node={i}>
@@ -120,7 +113,6 @@ const orbitNodes = steps.map((step, idx) => {
         </svg>
       </div>
 
-      <!-- 7-node telemetry list: one word + one short line per node -->
       <ol class="loop-steps">
         {
           steps.map((step, i) => (

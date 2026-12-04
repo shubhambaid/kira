@@ -48,26 +48,21 @@ const surfaces = [
       </p>
     </div>
 
-    <!-- Central orbital system diagram showing the 4 surfaces orbiting a core -->
     <div class="orbital-banner bracket-frame" aria-hidden="true">
       <svg viewBox="0 0 1160 270" class="orbital-banner-svg" preserveAspectRatio="xMidYMid meet">
-        <!-- Subtle coordinate grid ticks -->
         <line x1="40" y1="135" x2="1120" y2="135" stroke="#E8E6E1" stroke-opacity="0.1" stroke-dasharray="3 5" />
         <line x1="580" y1="16" x2="580" y2="254" stroke="#E8E6E1" stroke-opacity="0.1" stroke-dasharray="3 5" />
 
-        <!-- Concentric inclined ellipses for the 4 surfaces -->
         <ellipse cx="580" cy="135" rx="155" ry="48" fill="none" stroke="#E8E6E1" stroke-opacity="0.26" />
         <ellipse cx="580" cy="135" rx="265" ry="74" fill="none" stroke="#E8E6E1" stroke-opacity="0.22" stroke-dasharray="6 4" />
         <ellipse cx="580" cy="135" rx="380" ry="98" fill="none" stroke="#E8E6E1" stroke-opacity="0.18" />
         <ellipse cx="580" cy="135" rx="495" ry="118" fill="none" stroke="#39FF88" stroke-opacity="0.28" stroke-dasharray="2 6" />
 
-        <!-- Core body: Kira Engine -->
         <circle cx="580" cy="135" r="34" fill="url(#bayer-68)" stroke="#E8E6E1" stroke-width="1" />
         <circle cx="572" cy="127" r="22" fill="url(#bayer-85)" />
         <circle cx="580" cy="135" r="41" fill="none" stroke="#39FF88" stroke-width="1" stroke-dasharray="4 4" />
         <text x="580" y="193" text-anchor="middle" fill="#39FF88" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="2">CORE // KIRA</text>
 
-        <!-- Orbiting body 1: Applications -->
         <g transform="translate(435, 117)">
           <line x1="0" y1="0" x2="145" y2="18" stroke="#39FF88" stroke-opacity="0.35" stroke-dasharray="2 3" />
           <circle cx="0" cy="0" r="14" fill="url(#bayer-50)" stroke="#E8E6E1" />
@@ -75,7 +70,6 @@ const surfaces = [
           <text x="0" y="-22" text-anchor="middle" fill="#E8E6E1" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1.5">01.A APPS</text>
         </g>
 
-        <!-- Orbiting body 2: Backends & APIs -->
         <g transform="translate(818, 102)">
           <line x1="0" y1="0" x2="-238" y2="33" stroke="#E8E6E1" stroke-opacity="0.22" stroke-dasharray="2 4" />
           <circle cx="0" cy="0" r="17" fill="url(#bayer-35)" stroke="#E8E6E1" />
@@ -84,14 +78,12 @@ const surfaces = [
           <text x="0" y="-25" text-anchor="middle" fill="#E8E6E1" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1.5">01.B APIS</text>
         </g>
 
-        <!-- Orbiting body 3: Cloud Infra -->
         <g transform="translate(238, 178)">
           <circle cx="0" cy="0" r="20" fill="url(#bayer-50)" stroke="#E8E6E1" />
           <ellipse cx="0" cy="0" rx="30" ry="9" fill="none" stroke="#E8E6E1" stroke-opacity="0.65" transform="rotate(-16)" />
           <text x="0" y="36" text-anchor="middle" fill="#E8E6E1" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1.5">01.C CLOUD</text>
         </g>
 
-        <!-- Orbiting body 4: Edge -->
         <g transform="translate(1018, 190)">
           <circle cx="0" cy="0" r="12" fill="url(#bayer-sig-50)" stroke="#39FF88" />
           <rect x="-18" y="-18" width="36" height="36" fill="none" stroke="#39FF88" stroke-opacity="0.45" stroke-dasharray="6 22" />
@@ -100,7 +92,6 @@ const surfaces = [
       </svg>
     </div>
 
-    <!-- 4 dithered illustrated tiles -->
     <div class="surface-grid">
       {
         surfaces.map((item) => (
