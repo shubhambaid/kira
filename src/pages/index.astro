@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Nav from '../components/Nav.astro';
+import Hero from '../components/Hero.astro';
+import Surfaces from '../components/Surfaces.astro';
+import TheLoop from '../components/TheLoop.astro';
+import Proof from '../components/Proof.astro';
+import Compliance from '../components/Compliance.astro';
+import TrustScope from '../components/TrustScope.astro';
+import FinalCtaFooter from '../components/FinalCtaFooter.astro';
+---
+
+<BaseLayout>
+  <Nav />
+  <main id="main-content">
+    <Hero />
+    <Surfaces />
+    <TheLoop />
+    <Proof />
+    <Compliance />
+    <TrustScope />
+    <FinalCtaFooter />
+  </main>
+
+  <script>
+    import { initSiteInteractions } from '../scripts/interactions';
+    initSiteInteractions();
+  </script>
+</BaseLayout>

@@ -1,0 +1,228 @@
+---
+import { SITE } from '../config/site';
+---
+
+<section id="access" class="section cta-section" aria-labelledby="cta-heading">
+  <span class="section-crosshair section-crosshair--left" aria-hidden="true"></span>
+  <span class="section-crosshair section-crosshair--right" aria-hidden="true"></span>
+
+  <!-- Big dithered planetary horizon / eclipse visual -->
+  <div class="eclipse-art" aria-hidden="true">
+    <svg viewBox="0 0 1440 420" class="eclipse-svg" preserveAspectRatio="xMidYMax slice">
+      <!-- Outer corona stepped Bayer dither bands -->
+      <ellipse cx="720" cy="495" rx="710" ry="300" fill="url(#bayer-10)" />
+      <ellipse cx="720" cy="495" rx="610" ry="255" fill="url(#bayer-20)" />
+      <ellipse cx="720" cy="495" rx="520" ry="215" fill="url(#bayer-35)" />
+      <ellipse cx="720" cy="492" rx="455" ry="184" fill="url(#bayer-68)" />
+      <ellipse cx="720" cy="490" rx="428" ry="170" fill="url(#bayer-sig-25)" />
+
+      <!-- Crisp bright solar rim arc -->
+      <ellipse cx="720" cy="496" rx="414" ry="164" fill="none" stroke="#E8E6E1" stroke-width="2" />
+      <ellipse cx="720" cy="494" rx="418" ry="167" fill="none" stroke="#39FF88" stroke-width="1.2" stroke-dasharray="8 4" />
+
+      <!-- Eclipsing dark planet body -->
+      <ellipse cx="720" cy="506" rx="410" ry="160" fill="#05060A" />
+
+      <!-- Horizon telemetry azimuth ticks -->
+      <line x1="120" y1="390" x2="1320" y2="390" stroke="#E8E6E1" stroke-opacity="0.14" stroke-dasharray="2 10" />
+      <rect x="716" y="324" width="8" height="8" fill="#39FF88" />
+    </svg>
+  </div>
+
+  <div class="container cta-inner">
+    <span class="eyebrow" data-decrypt>[ 06 / DEPLOYMENT WINDOW ]</span>
+    <h2 id="cta-heading" class="h1 cta-title">Request early access.</h2>
+    <p class="lead cta-sub">
+      Authorized autonomous pentesting for engineering and security teams.
+    </p>
+    <div class="cta-actions">
+      <a href={SITE.mailto} class="btn crt-hover">
+        <span class="btn-dot" aria-hidden="true"></span>
+        <span>Contact Us</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-left">
+      <span class="footer-copy">© 2026 Alethic Labs</span>
+      <span class="footer-sep" aria-hidden="true">·</span>
+      <a href={SITE.url} class="footer-domain">kira.alethic-labs.com</a>
+    </div>
+
+    <div class="footer-right">
+      <button
+        type="button"
+        class="copy-email-btn crt-hover"
+        id="copy-email-btn"
+        data-email={SITE.email}
+      >
+        <span class="copy-label">[ EMAIL ]</span>
+        <span class="copy-addr">{SITE.email}</span>
+        <span class="copy-hint">COPY</span>
+      </button>
+    </div>
+  </div>
+
+  <div
+    id="copy-toast"
+    class="copy-toast"
+    role="status"
+    aria-live="polite"
+    aria-atomic="true"
+    hidden
+  >
+    [ COPIED // {SITE.email} ]
+  </div>
+</footer>
+
+<style>
+  .cta-section {
+    position: relative;
+    overflow: hidden;
+    padding-block: clamp(5rem, 9vw, 7.5rem) clamp(9.5rem, 17vw, 13.5rem);
+    text-align: center;
+  }
+
+  .eclipse-art {
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    display: flex;
+    align-items: flex-end;
+  }
+
+  .eclipse-svg {
+    width: 100%;
+    height: min(360px, 56vw);
+  }
+
+  .cta-inner {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.15rem;
+    background: radial-gradient(circle at 50% 55%, rgba(5, 6, 10, 0.85) 0%, rgba(5, 6, 10, 0.55) 48%, transparent 78%);
+    padding-block: 1rem;
+  }
+
+  .cta-title {
+    max-width: 16ch;
+  }
+
+  .cta-sub {
+    text-align: center;
+    color: #c6c4bd;
+  }
+
+  .cta-actions {
+    margin-top: 0.4rem;
+  }
+
+  .site-footer {
+    position: relative;
+    border-top: 1px solid var(--hairline);
+    background: #05060a;
+    padding-block: 1.65rem;
+  }
+
+  .footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 1.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    color: var(--fg-muted);
+  }
+
+  .footer-left {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  .footer-domain {
+    text-decoration: none;
+    color: var(--fg);
+    transition: color 160ms linear;
+  }
+
+  .footer-domain:hover {
+    color: var(--accent);
+  }
+
+  .copy-email-btn {
+    appearance: none;
+    background: rgba(8, 10, 17, 0.9);
+    border: 1px solid var(--hairline-strong);
+    color: var(--fg);
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    letter-spacing: 0.06em;
+    padding: 0.5rem 0.85rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    cursor: pointer;
+    transition: border-color 160ms linear, color 160ms linear;
+  }
+
+  .copy-email-btn:hover {
+    border-color: var(--accent);
+  }
+
+  .copy-label {
+    color: var(--fg-muted);
+    font-size: 0.68rem;
+  }
+
+  .copy-addr {
+    user-select: all;
+  }
+
+  .copy-hint {
+    color: var(--accent);
+    font-size: 0.66rem;
+    letter-spacing: 0.14em;
+    padding-left: 0.45rem;
+    border-left: 1px solid var(--hairline);
+  }
+
+  .copy-toast {
+    position: fixed;
+    right: var(--gutter);
+    bottom: 1.5rem;
+    z-index: 100;
+    background: var(--bg-elevated);
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    padding: 0.65rem 1rem;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.65);
+  }
+
+  @media (max-width: 520px) {
+    .copy-label {
+      display: none;
+    }
+    .copy-email-btn {
+      width: 100%;
+      justify-content: space-between;
+    }
+    .footer-right {
+      width: 100%;
+    }
+  }
+</style>

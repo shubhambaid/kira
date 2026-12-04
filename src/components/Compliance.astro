@@ -1,0 +1,239 @@
+---
+const frameworks = [
+  { badge: 'INDIA DPDP ACT', ref: '§8(4) · §8(5) Technical Safeguards' },
+  { badge: 'ISO 27001', ref: 'A.8.8 · A.8.25 · A.8.28 Controls' },
+  { badge: 'SOC 2', ref: 'CC6.1 · CC6.6 · CC7.1 Criteria' },
+  { badge: 'CERT-IN', ref: 'Directions §4 · Vulnerability & Log Readiness' },
+];
+---
+
+<section id="compliance" class="section" aria-labelledby="compliance-heading">
+  <span class="section-crosshair section-crosshair--left" aria-hidden="true"></span>
+  <span class="section-crosshair section-crosshair--right" aria-hidden="true"></span>
+
+  <div class="container">
+    <div class="section-meta-row">
+      <span class="eyebrow" data-decrypt>[ 04 / COMPLIANCE MAPPING ]</span>
+      <span class="telemetry" aria-hidden="true">CONTROL_GRAPH // AUDIT-READY EVIDENCE</span>
+    </div>
+
+    <div class="section-header">
+      <h2 id="compliance-heading" class="h2">Exploits mapped to controls. Audit-ready by default.</h2>
+      <p class="lead">
+        Validated findings and passing retests link directly to framework control IDs as tamper-evident evidence.
+      </p>
+    </div>
+
+    <!-- Plain-text framework badges (strictly plain text, no official logos) -->
+    <div class="framework-badges" role="list" aria-label="Supported control mappings">
+      {
+        frameworks.map((fw) => (
+          <div class="fw-badge bracket-frame" role="listitem">
+            <span class="fw-name">{fw.badge}</span>
+            <span class="fw-ref">{fw.ref}</span>
+          </div>
+        ))
+      }
+    </div>
+
+    <!-- Visual mapping of findings (left) linking via thin lines to control IDs (right) -->
+    <div class="mapping-board bracket-frame" aria-hidden="true">
+      <svg viewBox="0 0 1120 340" class="mapping-svg" preserveAspectRatio="xMidYMid meet">
+        <!-- Center dithered cryptographic evidence spine -->
+        <rect x="518" y="28" width="84" height="284" fill="url(#bayer-20)" stroke="#E8E6E1" stroke-opacity="0.3" />
+        <rect x="536" y="46" width="48" height="248" fill="url(#bayer-50)" />
+        <text x="560" y="18" text-anchor="middle" fill="#39FF88" font-family="JetBrains Mono, monospace" font-size="9.5" letter-spacing="1.6">CONTROL MAPPER</text>
+
+        <!-- Left column boxes: Validated Findings -->
+        <g font-family="JetBrains Mono, monospace">
+          <rect x="24" y="38" width="330" height="52" fill="#080A11" stroke="#E8E6E1" stroke-opacity="0.45" />
+          <rect x="24" y="38" width="4" height="52" fill="#39FF88" />
+          <text x="42" y="60" fill="#E8E6E1" font-size="11" font-weight="600">F-014 // CROSS-TENANT PII IDOR</text>
+          <text x="42" y="77" fill="#9E9C95" font-size="9.5">RETEST PASSED · SIGNED TRACE #88F1</text>
+
+          <rect x="24" y="110" width="330" height="52" fill="#080A11" stroke="#E8E6E1" stroke-opacity="0.45" />
+          <rect x="24" y="110" width="4" height="52" fill="#39FF88" />
+          <text x="42" y="132" fill="#E8E6E1" font-size="11" font-weight="600">F-019 // OVER-PRIVILEGED IAM ROLE</text>
+          <text x="42" y="149" fill="#9E9C95" font-size="9.5">RETEST PASSED · SIGNED TRACE #92A4</text>
+
+          <rect x="24" y="182" width="330" height="52" fill="#080A11" stroke="#E8E6E1" stroke-opacity="0.45" />
+          <rect x="24" y="182" width="4" height="52" fill="#39FF88" />
+          <text x="42" y="204" fill="#E8E6E1" font-size="11" font-weight="600">F-027 // UNPATCHED EDGE SSRF</text>
+          <text x="42" y="221" fill="#9E9C95" font-size="9.5">RETEST PASSED · SIGNED TRACE #A41C</text>
+
+          <rect x="24" y="254" width="330" height="52" fill="#080A11" stroke="#E8E6E1" stroke-opacity="0.45" />
+          <rect x="24" y="254" width="4" height="52" fill="#39FF88" />
+          <text x="42" y="276" fill="#E8E6E1" font-size="11" font-weight="600">F-033 // UNAUTHENTICATED TELEMETRY</text>
+          <text x="42" y="293" fill="#9E9C95" font-size="9.5">RETEST PASSED · SIGNED TRACE #C09E</text>
+        </g>
+
+        <!-- Thin linking curves from Findings (x=354) through spine to Control IDs (x=766) -->
+        <g fill="none" stroke-width="1.15">
+          <path d="M 354 64 C 460 64, 660 64, 766 64" stroke="#39FF88" />
+          <path d="M 354 64 C 465 64, 655 208, 766 208" stroke="#E8E6E1" stroke-opacity="0.38" />
+
+          <path d="M 354 136 C 460 136, 660 136, 766 136" stroke="#39FF88" />
+          <path d="M 354 136 C 465 136, 655 208, 766 208" stroke="#39FF88" stroke-opacity="0.65" />
+
+          <path d="M 354 208 C 465 208, 655 136, 766 136" stroke="#E8E6E1" stroke-opacity="0.38" />
+          <path d="M 354 208 C 460 208, 660 280, 766 280" stroke="#39FF88" />
+
+          <path d="M 354 280 C 465 280, 655 64, 766 64" stroke="#E8E6E1" stroke-opacity="0.35" />
+          <path d="M 354 280 C 460 280, 660 280, 766 280" stroke="#39FF88" stroke-opacity="0.7" />
+        </g>
+
+        <!-- Right column boxes: Plain-text Control IDs -->
+        <g font-family="JetBrains Mono, monospace">
+          <rect x="766" y="38" width="330" height="52" fill="#080A11" stroke="#39FF88" stroke-opacity="0.6" />
+          <text x="784" y="60" fill="#39FF88" font-size="11" font-weight="600">DPDP ACT · SEC 8(4) &amp; 8(5)</text>
+          <text x="784" y="77" fill="#E8E6E1" font-size="9.5">DATA BREACH SAFEGUARDS · MAPPED</text>
+
+          <rect x="766" y="110" width="330" height="52" fill="#080A11" stroke="#E8E6E1" stroke-opacity="0.5" />
+          <text x="784" y="132" fill="#E8E6E1" font-size="11" font-weight="600">ISO 27001 · A.8.8 / A.8.28</text>
+          <text x="784" y="149" fill="#9E9C95" font-size="9.5">TECHNICAL VULN MGMT · MAPPED</text>
+
+          <rect x="766" y="182" width="330" height="52" fill="#080A11" stroke="#E8E6E1" stroke-opacity="0.5" />
+          <text x="784" y="204" fill="#E8E6E1" font-size="11" font-weight="600">SOC 2 · CC6.1 / CC7.1</text>
+          <text x="784" y="221" fill="#9E9C95" font-size="9.5">LOGICAL ACCESS &amp; DETECTION · MAPPED</text>
+
+          <rect x="766" y="254" width="330" height="52" fill="#080A11" stroke="#E8E6E1" stroke-opacity="0.5" />
+          <text x="784" y="276" fill="#E8E6E1" font-size="11" font-weight="600">CERT-IN · DIRECTIONS SEC 4</text>
+          <text x="784" y="293" fill="#9E9C95" font-size="9.5">READINESS &amp; AUDIT TRAIL · MAPPED</text>
+        </g>
+      </svg>
+
+      <!-- Compact mobile finding -> control linkage (<780px) -->
+      <div class="mapping-mobile-list" aria-hidden="true">
+        <div class="map-pair">
+          <span class="map-finding">F-014 // CROSS-TENANT PII IDOR</span>
+          <span class="map-connector">───▶</span>
+          <span class="map-controls">DPDP §8(5) · SOC 2 CC6.1</span>
+        </div>
+        <div class="map-pair">
+          <span class="map-finding">F-019 // OVER-PRIVILEGED IAM ROLE</span>
+          <span class="map-connector">───▶</span>
+          <span class="map-controls">ISO 27001 A.8.8 · SOC 2 CC6.1</span>
+        </div>
+        <div class="map-pair">
+          <span class="map-finding">F-027 // UNPATCHED EDGE SSRF</span>
+          <span class="map-connector">───▶</span>
+          <span class="map-controls">CERT-IN §4 · ISO 27001 A.8.28</span>
+        </div>
+        <div class="map-pair">
+          <span class="map-finding">F-033 // UNAUTHENTICATED TELEMETRY</span>
+          <span class="map-connector">───▶</span>
+          <span class="map-controls">DPDP §8(4) · CERT-IN §4</span>
+        </div>
+      </div>
+
+      <p class="compliance-note">
+        Kira generates tamper-evident, audit-ready evidence mapped to controls for your assessors; Kira is not a certification body and does not issue certifications.
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .framework-badges {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.85rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .fw-badge {
+    padding: 0.85rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .fw-name {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    color: var(--fg);
+  }
+
+  .fw-ref {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    color: var(--fg-muted);
+  }
+
+  .mapping-board {
+    padding: 1rem 1.25rem;
+  }
+
+  .mapping-svg {
+    width: 100%;
+    height: auto;
+  }
+
+  .mapping-mobile-list {
+    display: none;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .map-pair {
+    border: 1px solid rgba(232, 230, 225, 0.16);
+    border-left: 3px solid var(--accent);
+    background: #080a11;
+    padding: 0.7rem 0.85rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.28rem;
+    font-family: var(--font-mono);
+  }
+
+  .map-finding {
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--fg);
+  }
+
+  .map-connector {
+    font-size: 0.66rem;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+  }
+
+  .map-controls {
+    font-size: 0.72rem;
+    color: var(--accent);
+  }
+
+  @media (max-width: 779px) {
+    .mapping-svg {
+      display: none;
+    }
+    .mapping-mobile-list {
+      display: flex;
+    }
+  }
+
+  .compliance-note {
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid rgba(232, 230, 225, 0.1);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    color: var(--fg-muted);
+  }
+
+  @media (max-width: 960px) {
+    .framework-badges {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 560px) {
+    .framework-badges {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

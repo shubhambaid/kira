@@ -1,0 +1,265 @@
+---
+const surfaces = [
+  {
+    code: '01.A',
+    title: 'Applications',
+    line: 'Web apps, SPAs, auth flows, and business logic.',
+    orbit: 'ORBIT R=140 · 042°',
+    kind: 'app',
+  },
+  {
+    code: '01.B',
+    title: 'Backends & APIs',
+    line: 'REST, GraphQL, gRPC, webhooks, and service meshes.',
+    orbit: 'ORBIT R=195 · 138°',
+    kind: 'api',
+  },
+  {
+    code: '01.C',
+    title: 'Cloud Infra',
+    line: 'IAM trust graphs, VPCs, buckets, and Kubernetes.',
+    orbit: 'ORBIT R=250 · 224°',
+    kind: 'cloud',
+  },
+  {
+    code: '01.D',
+    title: 'Edge',
+    line: 'Workers, API gateways, CDNs, and perimeter nodes.',
+    orbit: 'ORBIT R=305 · 316°',
+    kind: 'edge',
+  },
+];
+---
+
+<section id="surfaces" class="section" aria-labelledby="surfaces-heading">
+  <span class="section-crosshair section-crosshair--left" aria-hidden="true"></span>
+  <span class="section-crosshair section-crosshair--right" aria-hidden="true"></span>
+
+  <div class="container">
+    <div class="section-meta-row">
+      <span class="eyebrow" data-decrypt>[ 01 / SURFACES ]</span>
+      <span class="telemetry" aria-hidden="true">ASSET_GRAPH // 4 ORBITAL DOMAINS</span>
+    </div>
+
+    <div class="section-header">
+      <h2 id="surfaces-heading" class="h2">Every attack surface in one orbital map.</h2>
+      <p class="lead">
+        Register apps, APIs, cloud accounts, and edge endpoints—Kira maps how they connect.
+      </p>
+    </div>
+
+    <!-- Central orbital system diagram showing the 4 surfaces orbiting a core -->
+    <div class="orbital-banner bracket-frame" aria-hidden="true">
+      <svg viewBox="0 0 1160 270" class="orbital-banner-svg" preserveAspectRatio="xMidYMid meet">
+        <!-- Subtle coordinate grid ticks -->
+        <line x1="40" y1="135" x2="1120" y2="135" stroke="#E8E6E1" stroke-opacity="0.1" stroke-dasharray="3 5" />
+        <line x1="580" y1="16" x2="580" y2="254" stroke="#E8E6E1" stroke-opacity="0.1" stroke-dasharray="3 5" />
+
+        <!-- Concentric inclined ellipses for the 4 surfaces -->
+        <ellipse cx="580" cy="135" rx="155" ry="48" fill="none" stroke="#E8E6E1" stroke-opacity="0.26" />
+        <ellipse cx="580" cy="135" rx="265" ry="74" fill="none" stroke="#E8E6E1" stroke-opacity="0.22" stroke-dasharray="6 4" />
+        <ellipse cx="580" cy="135" rx="380" ry="98" fill="none" stroke="#E8E6E1" stroke-opacity="0.18" />
+        <ellipse cx="580" cy="135" rx="495" ry="118" fill="none" stroke="#39FF88" stroke-opacity="0.28" stroke-dasharray="2 6" />
+
+        <!-- Core body: Kira Engine -->
+        <circle cx="580" cy="135" r="34" fill="url(#bayer-68)" stroke="#E8E6E1" stroke-width="1" />
+        <circle cx="572" cy="127" r="22" fill="url(#bayer-85)" />
+        <circle cx="580" cy="135" r="41" fill="none" stroke="#39FF88" stroke-width="1" stroke-dasharray="4 4" />
+        <text x="580" y="193" text-anchor="middle" fill="#39FF88" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="2">CORE // KIRA</text>
+
+        <!-- Orbiting body 1: Applications -->
+        <g transform="translate(435, 117)">
+          <line x1="0" y1="0" x2="145" y2="18" stroke="#39FF88" stroke-opacity="0.35" stroke-dasharray="2 3" />
+          <circle cx="0" cy="0" r="14" fill="url(#bayer-50)" stroke="#E8E6E1" />
+          <circle cx="-4" cy="-4" r="7" fill="#E8E6E1" />
+          <text x="0" y="-22" text-anchor="middle" fill="#E8E6E1" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1.5">01.A APPS</text>
+        </g>
+
+        <!-- Orbiting body 2: Backends & APIs -->
+        <g transform="translate(818, 102)">
+          <line x1="0" y1="0" x2="-238" y2="33" stroke="#E8E6E1" stroke-opacity="0.22" stroke-dasharray="2 4" />
+          <circle cx="0" cy="0" r="17" fill="url(#bayer-35)" stroke="#E8E6E1" />
+          <circle cx="-5" cy="-4" r="9" fill="url(#bayer-85)" />
+          <rect x="-3" y="-3" width="6" height="6" fill="#39FF88" />
+          <text x="0" y="-25" text-anchor="middle" fill="#E8E6E1" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1.5">01.B APIS</text>
+        </g>
+
+        <!-- Orbiting body 3: Cloud Infra -->
+        <g transform="translate(238, 178)">
+          <circle cx="0" cy="0" r="20" fill="url(#bayer-50)" stroke="#E8E6E1" />
+          <ellipse cx="0" cy="0" rx="30" ry="9" fill="none" stroke="#E8E6E1" stroke-opacity="0.65" transform="rotate(-16)" />
+          <text x="0" y="36" text-anchor="middle" fill="#E8E6E1" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1.5">01.C CLOUD</text>
+        </g>
+
+        <!-- Orbiting body 4: Edge -->
+        <g transform="translate(1018, 190)">
+          <circle cx="0" cy="0" r="12" fill="url(#bayer-sig-50)" stroke="#39FF88" />
+          <rect x="-18" y="-18" width="36" height="36" fill="none" stroke="#39FF88" stroke-opacity="0.45" stroke-dasharray="6 22" />
+          <text x="0" y="30" text-anchor="middle" fill="#39FF88" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1.5">01.D EDGE</text>
+        </g>
+      </svg>
+    </div>
+
+    <!-- 4 dithered illustrated tiles -->
+    <div class="surface-grid">
+      {
+        surfaces.map((item) => (
+          <article class="surface-card bracket-frame crt-hover">
+            <div class="surface-card-top">
+              <span class="surface-code">[ {item.code} ]</span>
+              <span class="surface-orbit" aria-hidden="true">{item.orbit}</span>
+            </div>
+
+            <div class="surface-art" aria-hidden="true">
+              {item.kind === 'app' && (
+                <svg viewBox="0 0 240 150" class="tile-svg">
+                  <rect x="26" y="22" width="188" height="106" fill="url(#bayer-10)" stroke="#E8E6E1" stroke-opacity="0.45" />
+                  <line x1="26" y1="40" x2="214" y2="40" stroke="#E8E6E1" stroke-opacity="0.45" />
+                  <rect x="34" y="28" width="6" height="6" fill="#39FF88" />
+                  <rect x="44" y="28" width="6" height="6" fill="#E8E6E1" fill-opacity="0.5" />
+                  <rect x="54" y="28" width="6" height="6" fill="#E8E6E1" fill-opacity="0.5" />
+                  <circle cx="120" cy="84" r="28" fill="url(#bayer-50)" stroke="#E8E6E1" />
+                  <circle cx="111" cy="76" r="15" fill="url(#bayer-85)" />
+                  <ellipse cx="120" cy="84" rx="48" ry="14" fill="none" stroke="#39FF88" stroke-dasharray="3 3" transform="rotate(-14 120 84)" />
+                  <rect x="163" y="68" width="6" height="6" fill="#39FF88" />
+                </svg>
+              )}
+
+              {item.kind === 'api' && (
+                <svg viewBox="0 0 240 150" class="tile-svg">
+                  <circle cx="120" cy="75" r="46" fill="none" stroke="#E8E6E1" stroke-opacity="0.22" stroke-dasharray="2 4" />
+                  <polygon points="120,26 166,52 166,98 120,124 74,98 74,52" fill="url(#bayer-20)" stroke="#E8E6E1" stroke-opacity="0.7" />
+                  <polygon points="120,44 148,60 148,90 120,106 92,90 92,60" fill="url(#bayer-68)" stroke="#E8E6E1" />
+                  <line x1="34" y1="75" x2="74" y2="75" stroke="#39FF88" stroke-dasharray="3 2" />
+                  <line x1="166" y1="75" x2="206" y2="75" stroke="#39FF88" stroke-dasharray="3 2" />
+                  <rect x="28" y="71" width="8" height="8" fill="#39FF88" />
+                  <rect x="204" y="71" width="8" height="8" fill="#E8E6E1" />
+                  <rect x="116" y="71" width="8" height="8" fill="#39FF88" />
+                </svg>
+              )}
+
+              {item.kind === 'cloud' && (
+                <svg viewBox="0 0 240 150" class="tile-svg">
+                  <circle cx="120" cy="75" r="36" fill="url(#bayer-35)" stroke="#E8E6E1" />
+                  <path d="M 84 75 A 36 36 0 0 1 156 75" fill="url(#bayer-85)" />
+                  <ellipse cx="120" cy="75" rx="68" ry="20" fill="none" stroke="#E8E6E1" stroke-opacity="0.65" transform="rotate(-18 120 75)" />
+                  <ellipse cx="120" cy="75" rx="68" ry="20" fill="none" stroke="#39FF88" stroke-opacity="0.7" stroke-dasharray="4 4" transform="rotate(22 120 75)" />
+                  <rect x="55" y="52" width="7" height="7" fill="#39FF88" />
+                  <rect x="178" y="90" width="7" height="7" fill="#E8E6E1" />
+                  <rect x="172" y="48" width="7" height="7" fill="#E8E6E1" />
+                </svg>
+              )}
+
+              {item.kind === 'edge' && (
+                <svg viewBox="0 0 240 150" class="tile-svg">
+                  <circle cx="120" cy="75" r="16" fill="url(#bayer-85)" stroke="#E8E6E1" />
+                  <circle cx="120" cy="75" r="36" fill="none" stroke="#E8E6E1" stroke-opacity="0.35" />
+                  <circle cx="120" cy="75" r="56" fill="none" stroke="#39FF88" stroke-opacity="0.55" stroke-dasharray="3 5" />
+                  <line x1="120" y1="19" x2="120" y2="59" stroke="#E8E6E1" stroke-opacity="0.4" />
+                  <line x1="120" y1="91" x2="120" y2="131" stroke="#E8E6E1" stroke-opacity="0.4" />
+                  <line x1="64" y1="75" x2="104" y2="75" stroke="#E8E6E1" stroke-opacity="0.4" />
+                  <line x1="136" y1="75" x2="176" y2="75" stroke="#39FF88" />
+                  <rect x="116" y="15" width="8" height="8" fill="#E8E6E1" />
+                  <rect x="116" y="127" width="8" height="8" fill="#E8E6E1" />
+                  <rect x="60" y="71" width="8" height="8" fill="#E8E6E1" />
+                  <rect x="172" y="71" width="8" height="8" fill="#39FF88" />
+                  <rect x="156" y="35" width="7" height="7" fill="#39FF88" />
+                  <rect x="77" y="109" width="7" height="7" fill="#E8E6E1" />
+                </svg>
+              )}
+            </div>
+
+            <div class="surface-card-body">
+              <h3 class="surface-title">{item.title}</h3>
+              <p class="surface-line">{item.line}</p>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .orbital-banner {
+    margin-bottom: 1.25rem;
+    padding: 0.75rem 1rem;
+    overflow: hidden;
+  }
+
+  .orbital-banner-svg {
+    width: 100%;
+    height: auto;
+  }
+
+  .surface-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .surface-card {
+    padding: 1.15rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .surface-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+  }
+
+  .surface-code {
+    color: var(--accent);
+  }
+
+  .surface-orbit {
+    color: var(--fg-dim);
+  }
+
+  .surface-art {
+    border-block: 1px solid rgba(232, 230, 225, 0.08);
+    padding-block: 0.35rem;
+    background: rgba(5, 6, 10, 0.55);
+  }
+
+  .tile-svg {
+    width: 100%;
+    height: auto;
+  }
+
+  .surface-title {
+    font-size: 1.12rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.35rem;
+  }
+
+  .surface-line {
+    font-size: 0.88rem;
+    line-height: 1.45;
+    color: var(--fg-muted);
+  }
+
+  @media (max-width: 1024px) {
+    .surface-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 580px) {
+    .orbital-banner {
+      display: none;
+    }
+    .surface-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

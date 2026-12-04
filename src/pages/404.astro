@@ -1,0 +1,91 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Nav from '../components/Nav.astro';
+import { SITE } from '../config/site';
+---
+
+<BaseLayout
+  title="404 · Out of Scope — Kira by Alethic Labs"
+  description="Target coordinate outside authorized scope."
+  canonicalPath="/404"
+  noindex={true}
+>
+  <Nav />
+  <main id="main-content" class="notfound-main">
+    <div class="container notfound-inner">
+      <div class="notfound-card bracket-frame">
+        <span class="eyebrow">[ ERR_404 // OUT OF AUTHORIZED SCOPE ]</span>
+
+        <svg viewBox="0 0 360 150" class="notfound-svg" aria-hidden="true">
+          <circle cx="180" cy="75" r="54" fill="url(#bayer-20)" stroke="#E8E6E1" stroke-opacity="0.5" />
+          <circle cx="180" cy="75" r="32" fill="url(#bayer-68)" />
+          <ellipse cx="180" cy="75" rx="115" ry="28" fill="none" stroke="#39FF88" stroke-dasharray="4 5" transform="rotate(-14 180 75)" />
+          <line x1="60" y1="75" x2="300" y2="75" stroke="#39FF88" stroke-opacity="0.35" stroke-dasharray="2 4" />
+        </svg>
+
+        <h1 class="h2">Coordinate not in scope.</h1>
+        <p class="lead notfound-sub">
+          The requested path does not exist on <span class="mono">kira.alethic-labs.com</span>.
+        </p>
+
+        <div class="notfound-actions">
+          <a href="/" class="btn crt-hover">
+            <span class="btn-dot" aria-hidden="true"></span>
+            <span>Return to Telemetry</span>
+          </a>
+          <a href={SITE.mailto} class="btn btn--ghost crt-hover">
+            <span>Contact Us</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+</BaseLayout>
+
+<style>
+  .notfound-main {
+    min-height: calc(100svh - 4rem);
+    display: flex;
+    align-items: center;
+    padding-block: 3rem;
+  }
+
+  .notfound-inner {
+    display: flex;
+    justify-content: center;
+  }
+
+  .notfound-card {
+    max-width: 36rem;
+    width: 100%;
+    padding: clamp(2rem, 5vw, 3rem);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1.15rem;
+  }
+
+  .notfound-svg {
+    width: 100%;
+    max-width: 320px;
+    height: auto;
+  }
+
+  .notfound-sub {
+    text-align: center;
+  }
+
+  .mono {
+    font-family: var(--font-mono);
+    color: var(--fg);
+  }
+
+  .notfound-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.85rem;
+    margin-top: 0.5rem;
+  }
+</style>

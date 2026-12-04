@@ -1,0 +1,159 @@
+---
+const guardrails = [
+  {
+    code: 'GATE_01',
+    title: 'Verified ownership before any test',
+    detail: 'DNS TXT, cloud role, or signed manifest challenge required.',
+  },
+  {
+    code: 'GATE_02',
+    title: 'Scoped & rate-limited',
+    detail: 'Hard CIDR, host, method, and RPS ceilings enforced at runtime.',
+  },
+  {
+    code: 'GATE_03',
+    title: 'Instant kill switch',
+    detail: 'Single-command halt terminates every active agent session immediately.',
+  },
+  {
+    code: 'GATE_04',
+    title: 'Tenant-isolated, short-lived access',
+    detail: 'Ephemeral sandboxes and expiring credentials destroyed after each run.',
+  },
+];
+---
+
+<section id="scope" class="section" aria-labelledby="scope-heading">
+  <span class="section-crosshair section-crosshair--left" aria-hidden="true"></span>
+  <span class="section-crosshair section-crosshair--right" aria-hidden="true"></span>
+
+  <div class="container">
+    <div class="section-meta-row">
+      <span class="eyebrow" data-decrypt>[ 05 / ONLY WHAT YOU OWN ]</span>
+      <span class="telemetry" aria-hidden="true">RING_FENCE // HARD_BOUNDARY: ENFORCED</span>
+    </div>
+
+    <div class="section-header">
+      <h2 id="scope-heading" class="h2">Strict perimeter. Zero collateral traffic.</h2>
+      <p class="lead">
+        Agents operate exclusively inside cryptographically verified boundaries you control.
+      </p>
+    </div>
+
+    <div class="scope-layout">
+      <!-- Scope boundary / ring-fence illustration -->
+      <div class="scope-visual bracket-frame" aria-hidden="true">
+        <svg viewBox="0 0 520 420" class="scope-svg">
+          <!-- Out-of-scope void zone -->
+          <text x="260" y="28" text-anchor="middle" fill="#7D7B75" font-family="JetBrains Mono, monospace" font-size="9.5" letter-spacing="1.8">OUT-OF-SCOPE SPACE // BLOCKED AT EGRESS</text>
+
+          <!-- Outer containment octagon / ring-fence -->
+          <circle cx="260" cy="218" r="164" fill="url(#bayer-10)" stroke="#39FF88" stroke-width="1.6" />
+          <circle cx="260" cy="218" r="154" fill="#05060A" stroke="#39FF88" stroke-opacity="0.45" stroke-dasharray="6 4" />
+
+          <!-- Inner dithered verified zone -->
+          <circle cx="260" cy="218" r="112" fill="url(#bayer-20)" stroke="#E8E6E1" stroke-opacity="0.35" />
+          <circle cx="260" cy="218" r="56" fill="url(#bayer-50)" stroke="#E8E6E1" />
+
+          <!-- Authorized internal nodes -->
+          <line x1="260" y1="218" x2="205" y2="162" stroke="#39FF88" stroke-width="1.2" />
+          <line x1="260" y1="218" x2="322" y2="178" stroke="#39FF88" stroke-width="1.2" />
+          <line x1="260" y1="218" x2="228" y2="286" stroke="#39FF88" stroke-width="1.2" />
+
+          <rect x="201" y="158" width="8" height="8" fill="#39FF88" />
+          <rect x="318" y="174" width="8" height="8" fill="#39FF88" />
+          <rect x="224" y="282" width="8" height="8" fill="#39FF88" />
+          <rect x="255" y="213" width="10" height="10" fill="#E8E6E1" />
+
+          <!-- Blocked egress vector deflected at the ring fence -->
+          <line x1="322" y1="178" x2="404" y2="132" stroke="#E8E6E1" stroke-opacity="0.45" stroke-dasharray="3 3" />
+          <g transform="translate(404, 132)">
+            <circle r="9" fill="#05060A" stroke="#39FF88" stroke-width="1.5" />
+            <line x1="-4" y1="-4" x2="4" y2="4" stroke="#39FF88" stroke-width="1.5" />
+            <line x1="4" y1="-4" x2="-4" y2="4" stroke="#39FF88" stroke-width="1.5" />
+          </g>
+          <text x="418" y="116" fill="#E8E6E1" font-family="JetBrains Mono, monospace" font-size="9" letter-spacing="1">EGRESS DENIED</text>
+
+          <!-- Perimeter lock badges -->
+          <rect x="176" y="366" width="168" height="24" fill="#05060A" stroke="#39FF88" stroke-opacity="0.7" />
+          <text x="260" y="382" text-anchor="middle" fill="#39FF88" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" letter-spacing="1.6">DNS + IAM VERIFIED</text>
+        </svg>
+      </div>
+
+      <!-- 4 short trust guardrails -->
+      <div class="scope-cards">
+        {
+          guardrails.map((g) => (
+            <article class="scope-card bracket-frame crt-hover">
+              <span class="scope-code">[ {g.code} ]</span>
+              <h3 class="scope-title">{g.title}</h3>
+              <p class="scope-detail">{g.detail}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .scope-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: stretch;
+  }
+
+  .scope-visual {
+    padding: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .scope-svg {
+    width: 100%;
+    max-width: 480px;
+    height: auto;
+  }
+
+  .scope-cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+  }
+
+  .scope-card {
+    padding: 1.1rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.3rem;
+  }
+
+  .scope-code {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    color: var(--accent);
+  }
+
+  .scope-title {
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--fg);
+  }
+
+  .scope-detail {
+    font-size: 0.86rem;
+    color: var(--fg-muted);
+    line-height: 1.45;
+  }
+
+  @media (max-width: 900px) {
+    .scope-layout {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
