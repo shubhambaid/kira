@@ -150,45 +150,8 @@ function initLoopScrollPulse(reducedMotion: boolean): void {
   onScroll();
 }
 
-function initCopyEmail(): void {
-  const btn = document.getElementById('copy-email-btn') as HTMLButtonElement | null;
-  const toast = document.getElementById('copy-toast') as HTMLElement | null;
-  if (!btn || !toast) return;
-
-  let timer = 0;
-
-  btn.addEventListener('click', async () => {
-    const email = btn.dataset.email || '';
-    if (!email) return;
-
-    try {
-      await navigator.clipboard.writeText(email);
-    } catch {
-      const input = document.createElement('textarea');
-      input.value = email;
-      input.style.position = 'fixed';
-      input.style.opacity = '0';
-      document.body.appendChild(input);
-      input.select();
-      document.execCommand('copy');
-      document.body.removeChild(input);
-    }
-
-    const hint = btn.querySelector('.copy-hint');
-    if (hint) hint.textContent = 'COPIED';
-    toast.hidden = false;
-
-    window.clearTimeout(timer);
-    timer = window.setTimeout(() => {
-      toast.hidden = true;
-      if (hint) hint.textContent = 'COPY';
-    }, 2400);
-  });
-}
-
 export function initSiteInteractions(): void {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   initDecryptOnScroll(reducedMotion);
   initLoopScrollPulse(reducedMotion);
-  initCopyEmail();
 }

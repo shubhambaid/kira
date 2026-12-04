@@ -53,28 +53,11 @@ import { SITE } from '../config/site';
     </div>
 
     <div class="footer-right">
-      <button
-        type="button"
-        class="copy-email-btn crt-hover"
-        id="copy-email-btn"
-        data-email={SITE.email}
-      >
-        <span class="copy-label">[ EMAIL ]</span>
-        <span class="copy-addr">{SITE.email}</span>
-        <span class="copy-hint">COPY</span>
-      </button>
+      <a href={SITE.mailto} class="footer-contact crt-hover">
+        <span class="btn-dot" aria-hidden="true"></span>
+        <span>Contact Us</span>
+      </a>
     </div>
-  </div>
-
-  <div
-    id="copy-toast"
-    class="copy-toast"
-    role="status"
-    aria-live="polite"
-    aria-atomic="true"
-    hidden
-  >
-    [ COPIED // {SITE.email} ]
   </div>
 </footer>
 
@@ -161,68 +144,25 @@ import { SITE } from '../config/site';
     color: var(--accent);
   }
 
-  .copy-email-btn {
-    appearance: none;
-    background: rgba(8, 10, 17, 0.9);
-    border: 1px solid var(--hairline-strong);
-    color: var(--fg);
-    font-family: var(--font-mono);
-    font-size: 0.74rem;
-    letter-spacing: 0.06em;
-    padding: 0.5rem 0.85rem;
+  .footer-contact {
     display: inline-flex;
     align-items: center;
-    gap: 0.6rem;
-    cursor: pointer;
+    gap: 0.55rem;
+    padding: 0.5rem 0.9rem;
+    border: 1px solid var(--hairline-strong);
+    background: rgba(8, 10, 17, 0.9);
+    color: var(--fg);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    text-decoration: none;
     transition: border-color 160ms linear, color 160ms linear;
   }
 
-  .copy-email-btn:hover {
+  .footer-contact:hover {
     border-color: var(--accent);
-  }
-
-  .copy-label {
-    color: var(--fg-muted);
-    font-size: 0.68rem;
-  }
-
-  .copy-addr {
-    user-select: all;
-  }
-
-  .copy-hint {
     color: var(--accent);
-    font-size: 0.66rem;
-    letter-spacing: 0.14em;
-    padding-left: 0.45rem;
-    border-left: 1px solid var(--hairline);
-  }
-
-  .copy-toast {
-    position: fixed;
-    right: var(--gutter);
-    bottom: 1.5rem;
-    z-index: 100;
-    background: var(--bg-elevated);
-    border: 1px solid var(--accent);
-    color: var(--accent);
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    letter-spacing: 0.12em;
-    padding: 0.65rem 1rem;
-    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.65);
-  }
-
-  @media (max-width: 520px) {
-    .copy-label {
-      display: none;
-    }
-    .copy-email-btn {
-      width: 100%;
-      justify-content: space-between;
-    }
-    .footer-right {
-      width: 100%;
-    }
   }
 </style>

@@ -35,38 +35,29 @@ npm run build
 npm run preview
 ```
 
-The static build outputs to `dist/` (`index.html`, `404.html`, self-hosted fonts, `og-image.png`, favicons, `robots.txt`, and `sitemap.xml`).
+The static build outputs to `dist/` (`index.html`, `404.html`, `CNAME`, `.nojekyll`, self-hosted fonts, `og-image.png`, favicons, `robots.txt`, and `sitemap.xml`).
 
 ---
 
-## Deploying & Pointing `kira.alethic-labs.com` (DNS CNAME)
+## Deploying on GitHub Pages & Pointing `kira.alethic-labs.com`
 
-### Option A: Cloudflare Pages
+This repository includes:
+- `.github/workflows/deploy.yml` — builds `dist/` and deploys to GitHub Pages automatically on every push to `main`.
+- `public/CNAME` — binds the custom domain `kira.alethic-labs.com`.
+- `public/.nojekyll` — ensures `/_astro/*` static bundles are served untouched.
 
-1. In the Cloudflare dashboard, go to **Workers & Pages → Create → Pages → Connect to Git** and select `shubhambaid/kira`.
-2. Configure build settings:
-   - **Production branch:** `main`
-   - **Build command:** `npm run build`
-   - **Build output directory:** `dist`
-   - **Node.js version:** `20` (or `22`)
-3. Deploy the project—Cloudflare Pages will assign a `<project>.pages.dev` hostname.
-4. Go to your Pages project → **Custom domains → Set up a custom domain** → enter `kira.alethic-labs.com`.
-5. Configure the DNS record on `alethic-labs.com`:
-   - **Type:** `CNAME`
-   - **Name / Host:** `kira`
-   - **Target / Value:** `<your-pages-project>.pages.dev`
-   - **Proxy status:** Proxied (orange cloud) or DNS only (Cloudflare provisions SSL automatically once verified).
+### 1. Point DNS (`alethic-labs.com`) at GitHub Pages
 
-### Option B: Vercel
+In the DNS provider managing `alethic-labs.com`, add a `CNAME` record:
 
-1. In the Vercel dashboard, click **Add New → Project** and import `shubhambaid/kira`.
-2. Verify build settings (auto-detected as **Astro**):
-   - **Build Command:** `npm run build`
-   - **Output Directory:** `dist`
-3. Deploy, then open **Project Settings → Domains** and add `kira.alethic-labs.com`.
-4. At your DNS provider for `alethic-labs.com`, add the CNAME record shown by Vercel:
-   - **Type:** `CNAME`
-   - **Name / Host:** `kira`
-   - **Target / Value:** `cname.vercel-dns.com.` (or the project-specific `*.vercel-dns-017.com.` target shown in your Vercel Domains panel)
-   - **TTL:** `Auto` / `300`
-5. Wait for DNS propagation (`dig CNAME kira.alethic-labs.com +short`); Vercel will automatically issue the Let's Encrypt TLS certificate and serve `https://kira.alethic-labs.com`.
+- **Type:** `CNAME`
+- **Name / Host:** `kira`
+- **Target / Value:** `shubhambaid.github.io`
+- **Proxy status (if Cloudflare DNS):** Set to **DNS only** (grey cloud) first while GitHub Pages provisions the Let's Encrypt TLS certificate, or keep DNS only so GitHub Pages serves HTTPS directly.
+- **TTL:** `Auto` / `300`
+
+### 2. Verify GitHub Pages Settings
+
+1. Open **Repository Settings → Pages** on `github.com/shubhambaid/kira`.
+2. Ensure **Build and deployment → Source** is set to **GitHub Actions**.
+3. Confirm **Custom domain** shows `kira.alethic-labs.com`, wait for the DNS check to turn green (`dig CNAME kira.alethic-labs.com +short`), and check **Enforce HTTPS**.
