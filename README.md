@@ -42,7 +42,8 @@ The static build outputs to `dist/` (`index.html`, `404.html`, `CNAME`, `.nojeky
 ## Deploying on GitHub Pages & Pointing `kira.alethic-labs.com`
 
 This repository includes:
-- `.github/workflows/deploy.yml` — builds `dist/` and deploys to GitHub Pages automatically on every push to `main`.
+- `.github/workflows/build.yml` — runs `npm ci`, `npx astro check`, `npm run build`, and verifies `dist/CNAME` (`kira.alethic-labs.com`) on pushes and pull requests.
+- `.github/workflows/deploy.yml` — builds `dist/` and deploys to GitHub Pages (`kira.alethic-labs.com`) automatically on every push to `main`.
 - `public/CNAME` — binds the custom domain `kira.alethic-labs.com`.
 - `public/.nojekyll` — ensures `/_astro/*` static bundles are served untouched.
 

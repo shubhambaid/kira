@@ -16,6 +16,7 @@ concurrency:
 
 jobs:
   build:
+    name: Build Static Site
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -30,7 +31,10 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Build static site
+      - name: Run Astro & TypeScript check
+        run: npx astro check
+
+      - name: Build static site for kira.alethic-labs.com
         run: npm run build
 
       - name: Upload Pages artifact
@@ -39,6 +43,7 @@ jobs:
           path: ./dist
 
   deploy:
+    name: Deploy to kira.alethic-labs.com
     needs: build
     runs-on: ubuntu-latest
     environment:
