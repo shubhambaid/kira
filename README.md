@@ -8,7 +8,7 @@ Static marketing site for **Kira** (`https://kira.alethic-labs.com`), the autono
 
 - **Framework:** [Astro 5](https://astro.build/) (`output: 'static'`) + TypeScript (`strict`)
 - **Styling:** Hand-crafted CSS custom properties (`#05060A` near-black, `#E8E6E1` bone-white, `#39FF88` signal green)
-- **Hero Visual:** Vanilla WebGL1 fragment shader implementing real-time 1-bit ordered **8×8 Bayer dithering** on a 3D rotating planet, tilted orbital rings, and 7-node satellite constellation (with automatic fallback to a 3.8 KB pre-dithered PNG on mobile/low-power devices and static rendering under `prefers-reduced-motion: reduce`)
+- **Hero Visual:** Vanilla WebGL1 fragment shader implementing real-time 1-bit ordered **8×8 Bayer dithering** on a 3D rotating planet, tilted orbital rings, and 7-node satellite constellation across desktop and mobile GPUs (with automatic fallback to a 3.8 KB pre-dithered PNG if WebGL is unavailable or Data Saver is enabled, and static rendering under `prefers-reduced-motion: reduce`)
 - **Fonts:** Self-hosted Latin variable WOFF2 subsets (`Space Grotesk` + `JetBrains Mono`) — zero runtime external requests or third-party trackers
 
 ## Local Development

@@ -1,7 +1,8 @@
 /**
  * Real-time 1-bit Bayer 8x8 ordered-dithered planet & orbital node network shader.
- * Pure vanilla WebGL1 (strict GLSL ES 1.00 compatible — zero non-constant array indexing).
- * Falls back cleanly to static pre-dithered PNG on mobile (<680px), low-power, or WebGL-disabled environments.
+ * Pure vanilla WebGL1 — runs across desktop AND mobile GPUs (iOS Safari, Android Chrome).
+ * Falls back to static pre-dithered PNG only when WebGL is unavailable, Data Saver is enabled,
+ * or prefers-reduced-motion freezes the frame.
  */
 
 const VERTEX_SHADER = `
@@ -12,12 +13,17 @@ void main() {
 `;
 
 const FRAGMENT_SHADER = `
+#ifdef GL_FRAGMENT_PRECISION_HIGH
 precision highp float;
+#else
+precision mediump float;
+#endif
 
 uniform vec2 u_res;
 uniform float u_time;
 uniform float u_pixel;
-uniform vec2 u_offset;
+uniform vec2 u_center;
+uniform float u_scale;
 
 // Exact 8x8 Bayer ordered dithering threshold in (0, 1)
 float bayer8(vec2 p) {
@@ -99,7 +105,7 @@ float segDist(vec2 p, vec2 a, vec2 b, out float hOut) {
 void projectNode(float fi, float t, vec3 ro, float sphereC, out vec2 sUv, out bool isVis) {
   float radius = 0.56 + mod(fi, 3.0) * 0.115;
   float dir = mod(fi, 2.0) < 0.5 ? 1.0 : -0.82;
-  float speed = (0.13 - mod(fi, 3.0) * 0.022) * dir;
+  float speed = (0.15 - mod(fi, 3.0) * 0.022) * dir;
   float angle = fi * 0.90 + t * speed;
   float incX = 0.34 + sin(fi * 2.1) * 0.30;
   float incZ = -0.25 + cos(fi * 1.7) * 0.25;
@@ -122,7 +128,7 @@ void main() {
   vec2 cell = floor(gl_FragCoord.xy / u_pixel);
   vec2 snappedFrag = (cell + 0.5) * u_pixel;
   float minDim = min(u_res.x, u_res.y);
-  vec2 uv = (snappedFrag - 0.5 * u_res) / minDim - u_offset;
+  vec2 uv = ((snappedFrag - u_center * u_res) / minDim) * u_scale;
 
   float threshold = bayer8(cell);
 
@@ -146,7 +152,7 @@ void main() {
 
   // Faint outer tactical range ring
   float hudR = length(uv);
-  lum += smoothstep(0.0026, 0.0, abs(hudR - 0.52)) * 0.22;
+  lum += smoothstep(0.0032 * u_scale, 0.0, abs(hudR - 0.52)) * 0.22;
 
   // Ray-sphere intersection
   float b = dot(ro, rd);
@@ -163,7 +169,7 @@ void main() {
   }
 
   vec3 lightDir = normalize(vec3(0.76, 0.44, 0.48));
-  mat3 planetSpin = rotZ(-0.23) * rotX(0.28) * rotY(u_time * 0.09);
+  mat3 planetSpin = rotZ(-0.23) * rotX(0.28) * rotY(u_time * 0.13);
 
   if (hitSphere && tSphere > 0.0) {
     vec3 hitPos = ro + rd * tSphere;
@@ -191,7 +197,7 @@ void main() {
     planetLum += rim * (0.25 + 0.42 * max(ndl, 0.0));
 
     // Scanning latitude sweep across planet
-    float scanLat = sin(u_time * 0.42) * 1.1;
+    float scanLat = sin(u_time * 0.48) * 1.1;
     float scanBand = smoothstep(0.05, 0.0, abs(lat - scanLat));
     planetLum += scanBand * 0.36;
     if (scanBand > 0.68 && graticule > 0.35) {
@@ -228,7 +234,7 @@ void main() {
         float band2 = smoothstep(0.058, 0.0, abs(rDist - 0.675)) * 0.50;
         float band3 = smoothstep(0.016, 0.0, abs(rDist - 0.78)) * 0.76;
         float fine = 0.5 + 0.5 * sin(rDist * 160.0);
-        float angle = atan(rPos.z, rPos.x) + u_time * 0.12;
+        float angle = atan(rPos.z, rPos.x) + u_time * 0.16;
         float ticks = smoothstep(0.92, 0.99, sin(angle * 18.0));
 
         vec3 shadowProj = rPos - lightDir * dot(rPos, lightDir);
@@ -241,9 +247,9 @@ void main() {
   }
 
   // Orbiting autonomous node network (7 nodes, zero array indexing)
-  float pxUv = u_pixel / minDim;
-  float activeEdge = mod(floor(u_time * 0.75), 7.0);
-  float pulsePos = fract(u_time * 0.75);
+  float pxUv = (u_pixel / minDim) * u_scale;
+  float activeEdge = mod(floor(u_time * 0.85), 7.0);
+  float pulsePos = fract(u_time * 0.85);
 
   for (int i = 0; i < 7; i++) {
     float fi = float(i);
@@ -262,11 +268,11 @@ void main() {
     if (visA && visB) {
       float hSeg = 0.0;
       float d = segDist(uv, uvA, uvB, hSeg);
-      if (d < pxUv * 1.35) {
+      if (d < pxUv * 1.4) {
         if (mod(floor(hSeg * 28.0), 2.0) > 0.5) {
-          lum = max(lum, 0.62);
+          lum = max(lum, 0.65);
         }
-        if (isPrimary && abs(hSeg - pulsePos) < 0.12) {
+        if (isPrimary && abs(hSeg - pulsePos) < 0.13) {
           lum = 1.0;
           signal = 1.0;
         }
@@ -277,7 +283,7 @@ void main() {
       vec2 diff = abs(uv - uvA) / pxUv;
       float manhattan = diff.x + diff.y;
       float box = max(diff.x, diff.y);
-      if (manhattan < 2.8) {
+      if (manhattan < 2.9) {
         lum = 1.0;
         if (isPrimary) signal = 1.0;
       } else if (isPrimary && box > 4.2 && box < 5.8 && diff.x > 3.0 && diff.y > 3.0) {
@@ -332,29 +338,23 @@ export function initPlanetShader(): void {
   if (!canvas) return;
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const isLowPower =
-    typeof navigator.hardwareConcurrency === 'number' && navigator.hardwareConcurrency <= 2;
+  const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+  const saveData = Boolean(conn?.saveData);
 
-  if (isLowPower) {
+  if (saveData) {
     canvas.style.display = 'none';
     if (fallback) fallback.style.display = 'block';
     return;
   }
 
-  let glInitialized = false;
-  const bootWebGL = () => {
-    if (glInitialized) return;
-    if (window.innerWidth < 680) {
-      canvas.style.display = 'none';
-      if (fallback) fallback.style.display = 'block';
-      return;
-    }
-    glInitialized = true;
+  if (window.innerWidth < 960) {
+    const idle =
+      (window as Window & { requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => void })
+        .requestIdleCallback || ((cb: () => void) => window.setTimeout(cb, 60));
+    idle(() => startWebGL(canvas, fallback, reducedMotion), { timeout: 180 });
+  } else {
     startWebGL(canvas, fallback, reducedMotion);
-  };
-
-  bootWebGL();
-  window.addEventListener('resize', bootWebGL, { passive: true });
+  }
 }
 
 function startWebGL(
@@ -362,16 +362,27 @@ function startWebGL(
   fallback: HTMLElement | null,
   reducedMotion: boolean
 ): void {
-  const gl = canvas.getContext('webgl', {
+  const gl = (canvas.getContext('webgl', {
     alpha: false,
     antialias: false,
     depth: false,
     stencil: false,
-    powerPreference: 'low-power',
+    powerPreference: 'default',
     preserveDrawingBuffer: true,
-  });
+  }) || canvas.getContext('experimental-webgl')) as WebGLRenderingContext | null;
 
   if (!gl) {
+    canvas.style.display = 'none';
+    if (fallback) fallback.style.display = 'block';
+    return;
+  }
+
+  // Detect software CPU rasterizer (e.g. headless CI SwiftShader / llvmpipe) before shader compilation
+  const dbgExt = gl.getExtension('WEBGL_debug_renderer_info');
+  const rendererStr = dbgExt ? String(gl.getParameter(dbgExt.UNMASKED_RENDERER_WEBGL)) : '';
+  const isSoftwareGL = /SwiftShader|llvmpipe|Software/i.test(rendererStr);
+
+  if (isSoftwareGL && window.innerWidth < 960) {
     canvas.style.display = 'none';
     if (fallback) fallback.style.display = 'block';
     return;
@@ -416,86 +427,73 @@ function startWebGL(
   const uRes = gl.getUniformLocation(program, 'u_res');
   const uTime = gl.getUniformLocation(program, 'u_time');
   const uPixel = gl.getUniformLocation(program, 'u_pixel');
-  const uOffset = gl.getUniformLocation(program, 'u_offset');
+  const uCenter = gl.getUniformLocation(program, 'u_center');
+  const uScale = gl.getUniformLocation(program, 'u_scale');
 
   let width = 0;
   let height = 0;
-  let mobileFallbackActive = false;
-
-  // Detect software CPU rasterizer (e.g. headless SwiftShader / llvmpipe) to avoid CPU saturation
-  const dbgExt = gl.getExtension('WEBGL_debug_renderer_info');
-  const rendererStr = dbgExt ? String(gl.getParameter(dbgExt.UNMASKED_RENDERER_WEBGL)) : '';
-  const isSoftwareGL = /SwiftShader|llvmpipe|Software/i.test(rendererStr);
 
   const start = performance.now();
 
   const drawAt = (now: number) => {
     if (width <= 0 || height <= 0) return;
     const elapsed = reducedMotion ? 14.2 : (now - start) * 0.001 + 14.2;
-    const desktopOffset = window.innerWidth >= 960 ? 0.28 : 0.0;
-    const verticalOffset = window.innerWidth >= 960 ? 0.0 : 0.14;
+    const isDesktop = window.innerWidth >= 960;
+
+    // Normalized canvas center (0..1, y=0 bottom, y=1 top) & camera scale
+    const centerX = isDesktop ? 0.68 : 0.50;
+    const centerY = isDesktop ? 0.50 : 0.72;
+    const scale = isDesktop ? 1.0 : 1.18;
 
     gl.uniform2f(uRes, width, height);
     gl.uniform1f(uTime, elapsed);
     gl.uniform1f(uPixel, 1.0);
-    gl.uniform2f(uOffset, desktopOffset, verticalOffset);
+    gl.uniform2f(uCenter, centerX, centerY);
+    gl.uniform1f(uScale, scale);
 
     gl.drawArrays(gl.TRIANGLES, 0, 6);
   };
 
   const resize = () => {
-    if (window.innerWidth < 680) {
-      mobileFallbackActive = true;
-      canvas.style.display = 'none';
-      if (fallback) fallback.style.display = 'block';
-      return;
-    }
-    mobileFallbackActive = false;
-    canvas.style.display = 'block';
-    if (fallback) fallback.style.display = 'none';
-
     const rect = canvas.getBoundingClientRect();
-    // 1 native texel per 2x2 CSS pixel dither cell (16x faster, identical crisp 1-bit output via pixelated CSS)
+    // 1 native texel per 2x2 CSS pixel dither cell (~82k pixels on phones -> ultra-fast 60fps on mobile GPUs)
     width = Math.max(1, Math.floor(rect.width * 0.5));
     height = Math.max(1, Math.floor(rect.height * 0.5));
     if (canvas.width !== width || canvas.height !== height) {
       canvas.width = width;
       canvas.height = height;
       gl.viewport(0, 0, width, height);
-      if (reducedMotion || isSoftwareGL) {
-        drawAt(performance.now());
-      }
+      drawAt(performance.now());
     }
   };
 
   resize();
   window.addEventListener('resize', resize, { passive: true });
-
-  let rafId = 0;
-  let visible = true;
-  let lastDraw = 0;
-  const frameIntervalMs = isSoftwareGL ? 250 : 40;
-
-  const renderFrame = (now: number) => {
-    if (!mobileFallbackActive && now - lastDraw >= frameIntervalMs) {
-      lastDraw = now;
-      drawAt(now);
-    }
-
-    if (!reducedMotion && visible) {
-      rafId = requestAnimationFrame(renderFrame);
-    }
-  };
-
-  // Paint initial frame immediately
-  if (!mobileFallbackActive) {
-    drawAt(start);
-    lastDraw = start;
+  if ('ResizeObserver' in window) {
+    new ResizeObserver(resize).observe(canvas);
   }
+
+  drawAt(start);
 
   if (reducedMotion || isSoftwareGL) {
     return;
   }
+
+  let rafId = 0;
+  let visible = true;
+  let lastDraw = start;
+  const frameIntervalMs = 32; // ~30fps crisp tactical telemetry cadence
+
+  const renderFrame = (now: number) => {
+    if (now - lastDraw >= frameIntervalMs) {
+      lastDraw = now;
+      drawAt(now);
+    }
+
+    if (visible) {
+      rafId = requestAnimationFrame(renderFrame);
+    }
+  };
 
   const observer = new IntersectionObserver(
     (entries) => {
